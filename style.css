@@ -201,6 +201,14 @@ section h2 {
   margin-bottom: 2.5rem;
 }
 
+.bio a {
+  color: var(--accent);
+}
+
+.bio a:hover {
+  color: var(--accent-hover);
+}
+
 .about-layout {
   display: flex;
   gap: 3.5rem;
