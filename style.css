@@ -742,36 +742,58 @@ footer {
   .cta-row { flex-direction: column; align-items: flex-start; }
 }
 
-/* GitHub Activity */
+/* GitHub stats strip (inside About) */
+.gh-strip {
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.gh-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin-bottom: 1.25rem;
+}
+
 .gh-stats {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.25rem;
+  align-items: stretch;
+  gap: 1rem;
 }
 
 .gh-stats a {
-  display: block;
-  flex: 1 1 340px;
-  max-width: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: var(--bg-secondary);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 0.5rem;
-  transition: transform var(--transition), box-shadow var(--transition);
-}
-
-section:nth-child(even) .gh-stats a {
-  background: var(--bg);
+  padding: 0.75rem 1rem;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 
 .gh-stats a:hover {
   transform: translateY(-2px);
+  border-color: var(--accent);
   box-shadow: 0 8px 24px var(--shadow);
 }
 
+/* Same height for both cards so they line up evenly */
 .gh-stats img {
   display: block;
-  width: 100%;
-  height: auto;
+  height: 160px;
+  width: auto;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .gh-strip { margin-top: 3rem; }
+  .gh-stats a { width: 100%; }
+  .gh-stats img { height: auto; width: auto; max-width: 100%; margin: 0 auto; }
 }
